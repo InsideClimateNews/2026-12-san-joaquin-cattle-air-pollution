@@ -1,4 +1,4 @@
-# Are California Factory Farms Routinely Skirting the Air Pollution Laws?
+# Are California Factory Farms Routinely Skirting Air Pollution Laws?
 
 R code to reproduce the analysis referenced in this [Dec. 12, 2026, Inside Climate News article](https://insideclimatenews.org/news/) on air pollution from dairies and cattle feedlots in California's San Joaquin Valley.
 
@@ -6,11 +6,11 @@ R code to reproduce the analysis referenced in this [Dec. 12, 2026, Inside Clima
 
 The repository contains the following R scripts:
 
-- `inspections.R` Analyses the frequency of inspections of dairies from January 2011 to October 2026 by the San Joaquin as detailed in the spreadsheet `District Dairy Inspections.xlsx` in the `data` folder. This data was obtained from the San Joaquin Valley Air Pollution Control District in response to a California Public Records Act request.
+- `inspections.R` Analyzes the frequency of inspections of dairies from January 2011 to October 2026 by the San Joaquin Valley Air Pollution Control District as detailed in the spreadsheet `District Dairy Inspections.xlsx` in the `data` folder. This data was obtained from the district in response to a California Public Records Act request.
 
-- `violations_parse.R` Parses the file `NOV Report Dairies.pdf` from the `data` folder, detailing settled notices of violation between dairies and the San Joaquin Valley Air Pollution Control District into the file `violations.csv` in the `processed_data` folder. The PDF file was also provided by the district in response to a California Public Records Act request.
+- `violations_parse.R` Parses the file `NOV Report Dairies.pdf` from the `data` folder, detailing settled notices of violation between dairies and the San Joaquin Valley Air Pollution Control District into the file `violations.csv` in the `processed_data` folder. The PDF file was again provided by the district in response to a California Public Records Act request.
 
-- `violations.R` Analyses the parsed data on these notices of violation, again from January 2011 to October 2026. We used [Claude](https://claude.ai/), an AI assistant from the company Anthropic, to identify the keywords and phrases used in this script to classify violations by subject and whether they concerned i) issues with permits or other paperwork, or ii) failures to control emissions or use a required pollution control. We manually checked the resulting classifications and tweaked the code where necessary.
+- `violations.R` Analyzes the parsed data on these notices of violation, again from January 2011 to October 2026. We used [Claude](https://claude.ai/), an AI assistant from the company Anthropic, to identify the keywords and phrases used in this script to classify violations by subject and whether they concerned i) issues with permits or other paperwork, or ii) failures to control emissions or use a required pollution control. We manually checked the resulting classifications and tweaked the code where necessary.
 
 ### Results
 

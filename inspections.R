@@ -423,8 +423,8 @@ p_gaps <- gaps %>%
              colour = ref, linetype = "dashed") +
   annotate("text", x = standard_months + 1, y = Inf, vjust = 1.5, hjust = 0,
            label = "15-month target", colour = ref, size = 3.5) +
-  annotate("text", x = standard_months + 13, y = Inf, vjust = 1.5, hjust = 0,
-           label = "1 year past target", colour = ref, size = 3.5) +
+  # annotate("text", x = standard_months + 13, y = Inf, vjust = 1.5, hjust = 0,
+  #          label = "1 year past target", colour = ref, size = 3.5) +
   scale_fill_manual(values = c("On time"               = "grey70",
                                "Late by up to a year"  = "#8fb0d6",
                                "More than a year late" = ink),
@@ -433,9 +433,9 @@ p_gaps <- gaps %>%
   labs(x = "Months between consecutive inspections", y = "Intervals",
        title = "Gaps between dairy inspections",
        subtitle = str_glue("{round(100 * mean(gaps$late), 1)}% of ",
-                           "{format(nrow(gaps), big.mark = ',')} intervals exceeded 15 months; ",
-                           "{round(100 * mean(gaps$year_late), 1)}% were more than a year late. ",
-                           "{period_label}"),
+                           "{format(nrow(gaps), big.mark = ',')} intervals from ",
+                           "{period_label} exceeded 15 months; ",
+                           "{round(100 * mean(gaps$year_late), 1)}% were more than a year late."),
        caption = "Completed intervals only. Gaps over 72 months grouped at 72.") +
   theme_minimal() +
   theme(legend.position = "top", legend.justification = "left",
