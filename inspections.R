@@ -149,7 +149,7 @@ visits <- visits %>%
   left_join(facility_info, by = "fid")
 
 facilities   <- facility_info %>% semi_join(visits, by = "fid")
-period_label <- str_glue("{year(window_start)} to {format(data_end, '%B %Y')}")
+period_label <- str_glue("{format(window_start, '%b %Y')} to {format(data_end, '%b %Y')}")
 
 stopifnot(nrow(facilities) == n_distinct(visits$fid))
 
@@ -195,8 +195,13 @@ intervals <- bind_rows(completed, open_now) %>%
 
 gaps <- intervals %>% filter(!open)   # completed intervals only (for gap lengths)
 
-# Check: histogram side of the line agrees with `late` (want no off-diagonal rows)
+# Check: histogram side of the line agrees with late
 count(gaps, right_of_line = gap_months > standard_months, late)
+# # A tibble: 2 × 3
+# right_of_line late      n
+# <lgl>         <lgl> <int>
+# 1 FALSE         FALSE   697
+# 2 TRUE          TRUE   4942
 
 # ---- Per-facility summary ----------------------------------------------------
 per_facility <- visits %>%
@@ -257,8 +262,8 @@ str_glue(
      excl. not inspected in {stale_years}+ years:  {sum(per_facility$overdue_now & !per_facility$stale)} of {sum(!per_facility$stale)}
      (the data has no active/closed flag)\n\n"
 ) %>% cat()
-# ===== 15-month target: deadlines 2011 to October 2026 =====
-#   Completed intervals:                  5639
+# ===== 15-month target: deadlines Jan 2011 to Oct 2026 =====
+# Completed intervals:                  5639
 # late:                               87.6%
 # Plus open intervals already overdue:  656
 # late, incl. open intervals:         88.9%
@@ -280,6 +285,14 @@ gaps %>%
                       labels = c("<1 month", "1-3", "3-6", "6-12", "12+ months"))) %>%
   mutate(pct_of_all_intervals = round(100 * n / nrow(gaps), 1)) %>%
   print()
+# # A tibble: 5 × 3
+# late_by        n pct_of_all_intervals
+# <fct>      <int>                <dbl>
+# 1 <1 month     840                 14.9
+# 2 1-3         1180                 20.9
+# 3 3-6          886                 15.7
+# 4 6-12         667                 11.8
+# 5 12+ months  1369                 24.3
 
 # More than a year past the deadline (completed intervals)
 gaps %>%
@@ -304,7 +317,7 @@ gaps %>%
 # <int>          <int>              <dbl>
 #   1       1089            775               71.2
 
-# How long have overdue facilities been overdue? Long tails suggest closures.
+# How long have overdue facilities been overdue? 
 per_facility %>%
   filter(overdue_now) %>%
   count(overdue_by = cut(months_overdue_now, c(-Inf, 6, 12, 24, 60, Inf),
@@ -340,19 +353,6 @@ gaps %>%
 # p10   p25 median   p75   p90
 # <dbl> <dbl>  <dbl> <dbl> <dbl>
 #   1  14.9  15.8   18.2  26.3  49.8
-
-# How sensitive is the on-time rate to where the line is drawn? (completed intervals)
-tibble(threshold_months = c(12, 15, 16, 18, 24)) %>%
-  mutate(pct_within = map_dbl(threshold_months, ~
-                                round(100 * mean(gaps$date <= gaps$prev_date %m+% months(.x)), 1))) 
-# A tibble: 5 × 2
-# threshold_months pct_within
-# <dbl>      <dbl>
-# 1               12        1.8
-# 2               15       12.4
-# 3               16       27.3
-# 4               18       48.2
-# 5               24       71.4
 
 # ---- By county ---------------------------------------------------------------
 district <- "DISTRICT"
@@ -421,10 +421,9 @@ p_gaps <- gaps %>%
                  colour = "white", linewidth = 0.2) +
   geom_vline(xintercept = c(standard_months, standard_months + 12),
              colour = ref, linetype = "dashed") +
-  annotate("text", x = standard_months + 1, y = Inf, vjust = 1.5, hjust = 0,
+  annotate("text", x = standard_months + 0.5, y = 850, vjust = -0.5, hjust = 0,
            label = "15-month target", colour = ref, size = 3.5) +
-  # annotate("text", x = standard_months + 13, y = Inf, vjust = 1.5, hjust = 0,
-  #          label = "1 year past target", colour = ref, size = 3.5) +
+  scale_y_continuous(limits = c(0,900)) +
   scale_fill_manual(values = c("On time"               = "grey70",
                                "Late by up to a year"  = "#8fb0d6",
                                "More than a year late" = ink),
