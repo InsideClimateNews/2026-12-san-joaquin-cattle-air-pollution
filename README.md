@@ -1,6 +1,6 @@
 # Are California Factory Farms Routinely Skirting Air Pollution Laws?
 
-[R](https://www.r-project.org/) code to reproduce the analysis referenced in [this Dec. 12, 2026, Inside Climate News article](https://insideclimatenews.org/news/13122026/california-factory-farms-air-pollution/) on air pollution from dairies and cattle feedlots in California's San Joaquin Valley.
+[R](https://www.r-project.org/) code to reproduce the analysis referenced in [this Dec. 13, 2026, Inside Climate News article](https://insideclimatenews.org/news/13122026/california-factory-farms-air-pollution/) on air pollution from dairies and cattle feedlots in California's San Joaquin Valley.
 
 ### **Code/data/methods**
 
