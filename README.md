@@ -14,7 +14,7 @@ The repository contains the following R scripts:
 
 ### Results
 
-The San Joaquin Valley Air Pollution Control District said it aims to conduct ongoing compliance inspections of dairies and cattle feedlots every 15 months. Based on the data it provided†, we found that the district mostly fails to meet this benchmark. From 2011 onwards, less than 13 percent of completed inspections were within 15 months of a previous visit and more than 24 percent missed the target by more than a year.
+The San Joaquin Valley Air Pollution Control District said it aims to conduct ongoing compliance inspections of dairies and cattle feedlots every 15 months. Based on the data it provided †, we found that the district mostly fails to meet this benchmark. From 2011 onwards, less than 13 percent of completed inspections were within 15 months of a previous visit and more than 24 percent missed the target by more than a year.
 
 This chart shows the distribution of intervals between inspections over this time:
 
