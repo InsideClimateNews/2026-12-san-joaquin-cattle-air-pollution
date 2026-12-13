@@ -431,8 +431,7 @@ p_gaps <- gaps %>%
   scale_x_continuous(breaks = seq(0, 72, 12), labels = c(seq(0, 60, 12), "72+")) +
   labs(x = "Months between consecutive inspections", y = "Intervals",
        title = "Gaps between dairy inspections",
-       subtitle = str_glue("{round(100 * mean(gaps$late), 1)}% of ",
-                           "{format(nrow(gaps), big.mark = ',')} intervals from ",
+       subtitle = str_glue("{round(100 * mean(gaps$late), 1)}% of intervals from ",
                            "{period_label} exceeded 15 months; ",
                            "{round(100 * mean(gaps$year_late), 1)}% were more than a year late."),
        caption = "Completed intervals only. Gaps over 72 months grouped at 72.") +
